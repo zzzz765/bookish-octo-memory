@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>神券订单数据可视化 - GitHub Pages</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f6f7f9;font-family:Microsoft YaHei,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto}
+.container{max-width:1200px;margin:0 auto}
+.title{text-align:center;color:#222;margin-bottom:30px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.card h2{font-size:16px;color:#444;margin:0 0 12px 0}
+.chart-box{height:320px;position:relative}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 class="title">神券订单数据可视化看板（清洗后真实数据）</h1>
+
+<div class="card">
+<h2>1. 各业务线订单量分布</h2>
+<div class="chart-box"><canvas id="c1"></canvas></div>
+</div>
+
+<div class="card">
+<h2>2. 神券类型占比</h2>
+<div class="chart-box"><canvas id="c2"></canvas></div>
+</div>
+
+<div class="card">
+<h2>3. 订单时段趋势</h2>
+<div class="chart-box"><canvas id="c3"></canvas></div>
+</div>
+
+<div class="card">
+<h2>4. 订单金额 TOP5</h2>
+<div class="chart-box"><canvas id="c4"></canvas></div>
+</div>
+
+<div class="card">
+<h2>5. 到餐 vs 外卖 时段对比</h2>
+<div class="chart-box"><canvas id="c5"></canvas></div>
+</div>
+
+<div class="card">
+<h2>6. 各城市订单量</h2>
+<div class="chart-box"><canvas id="c6"></canvas></div>
+</div>
+
+<div class="card">
+<h2>7. POI 分类订单量</h2>
+<div class="chart-box"><canvas id="c7"></canvas></div>
+</div>
+
+<div class="card">
+<h2>8. 业务线核心指标雷达图</h2>
+<div class="chart-box"><canvas id="c8"></canvas></div>
+</div>
+</div>
+
+<script>
+// 1. 业务线订单量
+new Chart(c1,{type:"bar",data:{labels:["外卖","到餐","闪购","乐生活"],datasets:[{label:"订单量",data:[521,265,114,40],background:"#409eff"}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+
+// 2. 神券类型
+new Chart(c2,{type:"doughnut",data:{labels:["无券","免费神券","付费神券"],datasets:[{data:[455,287,206],background:["#909399","#409eff","#67c23a"]}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 3. 时段订单趋势
+new Chart(c3,{type:"line",data:{labels:["6-10点","10-14点","14-18点","18-22点","22-24点","0-6点"],datasets:[{label:"订单数",data:[216,227,205,198,60,42],borderColor:"#409eff",fill:true,tension:0.4}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 4. 金额 TOP5
+new Chart(c4,{type:"bar",data:{labels:["生日蛋糕","大额餐饮","酒水","丽人","洗浴按摩"],datasets:[{label:"订单金额",data:[622,460.5,272,257.5,239.5],background:"#67c23a"}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 5. 到餐 vs 外卖
+new Chart(c5,{type:"bar",data:{labels:["早间","午间","下午","晚间","深夜"],datasets:[{label:"到餐",data:[32,75,68,65,25],background:"#409eff"},{label:"外卖",data:[68,132,110,145,66],background:"#67c23a"}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 6. 城市订单
+new Chart(c6,{type:"bar",data:{labels:["北京","上海","广州","深圳","杭州","成都","重庆"],datasets:[{label:"订单量",data:[124,119,107,102,94,81,78],background:"#8b72e9"}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 7. POI分类
+new Chart(c7,{type:"bar",data:{labels:["美食快餐","饮品咖啡","超市便利","水果生鲜","餐饮小吃","火锅烧烤"],datasets:[{label:"订单量",data:[320,156,118,72,65,48],background:"#e6a23c"}]},options:{responsive:true,maintainAspectRatio:false}});
+
+// 8. 雷达图
+new Chart(c8,{type:"radar",data:{labels:["订单量","总金额","订单占比","券使用率","客单价"],datasets:[{label:"外卖",data:[95,90,85,62,55],background:"rgba(103,194,58,0.2)"},{label:"到餐",data:[65,75,50,38,85],background:"rgba(64,158,255,0.2)"}]},options:{responsive:true,maintainAspectRatio:false}});
+</script>
+</body>
+</html>
